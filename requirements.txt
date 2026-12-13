@@ -4,3 +4,4 @@ langchain-groq
 pydantic
 httpx
 python-dotenv
+streamlit
