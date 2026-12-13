@@ -18,7 +18,9 @@ Fill in `.env`: a [Groq](https://console.groq.com) API key and model, and an [Ad
 ## Run
 
 ```
-python main.py "Data Analyst, Bangalore"
+streamlit run app.py                                      # web UI
+python main.py "Data Analyst, Bangalore"                  # or the terminal
+python main.py "Data Analyst, Bangalore" --review-plan    # also pause to approve the search plan
 python main.py "Engineer, Texas" --save samples/my-run    # asks questions, then saves JSON + Markdown
 python main.py --graph                                    # prints the graph as a Mermaid diagram
 python tests/test_stats.py                                # checks the statistics
@@ -60,10 +62,10 @@ What that buys:
 | Extra | Status |
 |---|---|
 | Parallel batch analysis with `Send` | Built; it is part of the core design |
-| Retry on malformed LLM output, with a non-LLM fallback in every LLM node | Built |
-| Minimal web UI that handles the pause | Not built |
-| Second pause to approve the search plan | Not built |
-| Deployed link | Not built |
+| Retry on malformed LLM output, then a fallback model (`GROQ_FALLBACK_MODEL`), then a non-LLM fallback in every LLM node | Built |
+| Web UI that handles both pauses and shows each graph step live (`app.py`, Streamlit) | Built |
+| Second pause: approve or edit the search plan before fetching (`approve_plan` node) | Built; on by default in the UI, `--review-plan` in the terminal |
+| Deployed link | See "Deploy" below |
 | `Store` for user preferences | Not built |
 
 ## Architecture
@@ -78,6 +80,8 @@ check_clarity ---- LLM, structured output: clear? + 1-3 questions
   +-- unclear --> clarify (interrupt) --> back to check_clarity   [max 2 rounds]
   |
 plan ------------- title variants, location, country, max age, target count
+  |
+approve_plan ----- optional second interrupt: user approves or edits the plan
   |
 search <-> tools -- model with the search_jobs tool bound  <---+
   |                 (it chooses the calls; max 4 per round)    |
@@ -106,6 +110,7 @@ END
 | `check_clarity` | yes | Decide if the request can be searched as-is; write questions if not |
 | `clarify` | no | `interrupt()` with the questions; save the answers |
 | `plan` | yes | Build the search plan |
+| `approve_plan` | no | Optional `interrupt()` with the plan; the user's edits are re-validated through `SearchPlan` |
 | `search` | yes | Model decides which `search_jobs` calls to make; if the model fails, the plan is run directly |
 | `tools` | no | `ToolNode` that executes the calls |
 | `collect` | no | Rebuild the deduped posting set from all tool results |
@@ -121,6 +126,7 @@ END
 |---|---|---|
 | `request` | `HiringRequest` | Role, location, seniority, work mode, currency |
 | `raw_request` | `str` | What the user typed |
+| `review_plan` | `bool` | Whether to pause for plan approval |
 | `pending_questions` | `list[str]` | Questions waiting for the user |
 | `qa` | `list[dict]` (add reducer) | Every question asked and answer given |
 | `clarify_rounds` | `int` | Stops the clarify loop after 2 rounds |
@@ -215,11 +221,16 @@ scout/
   stats.py      pure-Python statistics
   graph.py      StateGraph, edges, checkpointer
   render.py     brief to Markdown
-main.py         CLI that handles the pause
+main.py         CLI that handles the pauses
+app.py          Streamlit UI
 tests/
   test_stats.py
 samples/        two sample runs
 ```
+
+## Deploy
+
+The UI runs on Streamlit Community Cloud: create an app from this repository with `app.py` as the entry file, and paste the contents of `.env` into the app's Secrets box (TOML format, values in quotes). Streamlit exposes those secrets as environment variables, which is what the code reads.
 
 ## Original build plan
 
