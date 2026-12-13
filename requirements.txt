@@ -1,0 +1,6 @@
+langgraph
+langchain
+langchain-groq
+pydantic
+httpx
+python-dotenv
