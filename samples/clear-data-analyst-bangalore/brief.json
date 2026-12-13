@@ -1,0 +1,120 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "Employers in Bangalore are posting 50 relevant Data Analyst roles, with the jobs API reporting about 74 open matches in total. 58% of postings were posted in the last 14 days and the median posting is 10 days old.",
+  "insights": [
+    {
+      "finding": "50 relevant postings were analysed; the jobs API reports about 74 open matches in total.",
+      "so_what": "The 50 postings and 74 open matches indicate strong employer demand, so the hiring team should move quickly.",
+      "confidence": "High",
+      "postings_count": 50,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425",
+        "https://www.adzuna.in/details/5983734064",
+        "https://www.adzuna.in/details/5969568911",
+        "https://www.adzuna.in/details/5956638570",
+        "https://www.adzuna.in/details/5987233012"
+      ]
+    },
+    {
+      "finding": "58% of postings were posted in the last 14 days; the median posting is 10 days old.",
+      "so_what": "With 58% posted in the last 14 days and a median age of 10 days, the market is actively refreshed.",
+      "confidence": "High",
+      "postings_count": 50,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425",
+        "https://www.adzuna.in/details/5983734064",
+        "https://www.adzuna.in/details/5969568911",
+        "https://www.adzuna.in/details/5956638570",
+        "https://www.adzuna.in/details/5987233012"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Eurofins GSC IT DC (3), Smiths Detection (2), Target (2), HyrHub (2), Rentomojo (1).",
+      "so_what": "Top hiring employers such as Eurofins GSC IT DC (3), Smiths Detection (2), Target (2), HyrHub (2) and Rentomojo (1) are actively hiring, suggesting targeted outreach.",
+      "confidence": "High",
+      "postings_count": 50,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425",
+        "https://www.adzuna.in/details/5983734064",
+        "https://www.adzuna.in/details/5969568911",
+        "https://www.adzuna.in/details/5988869393",
+        "https://www.adzuna.in/details/5996767200"
+      ]
+    },
+    {
+      "finding": "Median advertised pay is INR 1,100,000 a year (middle 50%: 900,000 to 1,600,000); 14% of postings disclose pay.",
+      "so_what": "Only 14% of postings disclose pay and the median advertised pay is INR 1,100,000 a year, so compensation discussions may need flexibility.",
+      "confidence": "Low",
+      "postings_count": 7,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425",
+        "https://www.adzuna.in/details/5987233012",
+        "https://www.adzuna.in/details/5964494066",
+        "https://www.adzuna.in/details/5997996462",
+        "https://www.adzuna.in/details/5963084588"
+      ]
+    },
+    {
+      "finding": "SQL is requested in 6 of the 10 postings that name any skill (60%).",
+      "so_what": "SQL is requested in 6 of the 10 postings that name any skill (60%), indicating it is a core requirement.",
+      "confidence": "Low",
+      "postings_count": 6,
+      "evidence": [
+        "https://www.adzuna.in/details/5955041425",
+        "https://www.adzuna.in/details/5983734064",
+        "https://www.adzuna.in/details/5996767200",
+        "https://www.adzuna.in/details/6000805227",
+        "https://www.adzuna.in/details/5957706366"
+      ]
+    },
+    {
+      "finding": "Power BI is requested in 2 of the 10 postings that name any skill (20%).",
+      "so_what": "Power BI is requested in 2 of the 10 postings that name any skill (20%), making it a secondary skill.",
+      "confidence": "Low",
+      "postings_count": 2,
+      "evidence": [
+        "https://www.adzuna.in/details/5983734064",
+        "https://www.adzuna.in/details/5996767200"
+      ]
+    },
+    {
+      "finding": "Python is requested in 2 of the 10 postings that name any skill (20%).",
+      "so_what": "Python is requested in 2 of the 10 postings that name any skill (20%), also a secondary skill.",
+      "confidence": "Low",
+      "postings_count": 2,
+      "evidence": [
+        "https://www.adzuna.in/details/6000805227",
+        "https://www.adzuna.in/details/5993596793"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "INR 900,000 to 1,600,000 a year (median 1,100,000; Low confidence, 7 postings)",
+    "top_skills": [
+      "SQL",
+      "Power BI",
+      "Python"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Competitive outlook is driven by 74 open matches, 45 different employers across 50 postings, and 14% of postings older than 30 days.",
+  "run_notes": {
+    "questions_and_answers": [],
+    "searches_run": [
+      "\"Data Analyst\" in Bangalore (in), last 45 days, page 1: 74 matches, 49 new postings kept",
+      "\"Business Data Analyst\" in Bangalore (in), last 45 days, page 1: 3 matches, 1 new postings kept",
+      "\"Data Insights Analyst\" in Bangalore (in), last 45 days, page 1: 1 matches, 1 new postings kept"
+    ],
+    "broadening_retries": 0,
+    "postings_fetched": 51,
+    "postings_analysed": 50,
+    "assumptions": [
+      "1 posting(s) were judged a different profession and left out.",
+      "The jobs API returns only the first 500 characters of each ad. 10 of 50 postings named a skill in that text, so skill shares are computed over those and undercount the full ads.",
+      "Estimated salaries supplied by the jobs API were excluded; only pay stated in the ad counts."
+    ],
+    "errors": []
+  }
+}

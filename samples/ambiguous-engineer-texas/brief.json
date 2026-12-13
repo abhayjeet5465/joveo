@@ -1,0 +1,162 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin",
+  "summary": "In Austin there are 120 relevant software engineering postings, which together represent about 544 open matches. 58% of those postings were published in the last 14 days and the median posting age is 10 days. The median advertised salary is USD 169,000 a year.",
+  "insights": [
+    {
+      "finding": "120 relevant postings were analysed; the jobs API reports about 544 open matches in total.",
+      "so_what": "The high volume of 120 postings and 544 open matches indicates strong employer demand, so the hiring team should be prepared for multiple competing offers.",
+      "confidence": "High",
+      "postings_count": 120,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5996272974?se=Dr7eFSz38RGSCe0hnxOY1A&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+        "https://www.adzuna.com/land/ad/5996272946?se=Dr7eFSz38RGSCe0hnxOY1A&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+        "https://www.adzuna.com/land/ad/5975947797?se=Dr7eFSz38RGSCe0hnxOY1A&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+        "https://www.adzuna.com/land/ad/5996233668?se=Dr7eFSz38RGSCe0hnxOY1A&v=3DEFFA7812012CFBA687245655CD15B220ED94EE",
+        "https://www.adzuna.com/land/ad/5994772344?se=Dr7eFSz38RGSCe0hnxOY1A&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16"
+      ]
+    },
+    {
+      "finding": "58% of postings were posted in the last 14 days; the median posting is 10 days old.",
+      "so_what": "With 58% of postings fresh in the last 14 days and a median age of 10 days, the market is actively being refreshed, suggesting timely action is needed.",
+      "confidence": "High",
+      "postings_count": 120,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5996272974?se=Dr7eFSz38RGSCe0hnxOY1A&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+        "https://www.adzuna.com/land/ad/5996272946?se=Dr7eFSz38RGSCe0hnxOY1A&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+        "https://www.adzuna.com/land/ad/5975947797?se=Dr7eFSz38RGSCe0hnxOY1A&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+        "https://www.adzuna.com/land/ad/5996233668?se=Dr7eFSz38RGSCe0hnxOY1A&v=3DEFFA7812012CFBA687245655CD15B220ED94EE",
+        "https://www.adzuna.com/land/ad/5994772344?se=Dr7eFSz38RGSCe0hnxOY1A&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Elastic (12), Oracle (10), Oracle Corporation (8), IBM (5), Base Power Company (5).",
+      "so_what": "Top employers such as Elastic, Oracle, and IBM are actively hiring, meaning the team will be competing with well‑known tech firms.",
+      "confidence": "High",
+      "postings_count": 120,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5996272974?se=Dr7eFSz38RGSCe0hnxOY1A&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+        "https://www.adzuna.com/land/ad/5996272946?se=Dr7eFSz38RGSCe0hnxOY1A&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+        "https://www.adzuna.com/land/ad/5989973342?se=Dr7eFSz38RGSCe0hnxOY1A&v=EFC2A2323786B7266FDF7ED056E9DC8A0D0A0D77",
+        "https://www.adzuna.com/land/ad/5973283151?se=Dr7eFSz38RGSCe0hnxOY1A&v=57C5002DEFA5F7C2E6857BECFF919DC50276F9E4",
+        "https://www.adzuna.com/land/ad/5993502129?se=Dr7eFSz38RGSCe0hnxOY1A&v=354CB57DB135CD2BED195115F74160853AF67241"
+      ]
+    },
+    {
+      "finding": "Median advertised pay is USD 169,000 a year (middle 50%: 135,000 to 188,000); 16% of postings disclose pay.",
+      "so_what": "A median advertised pay of USD 169,000 (middle 50% range 135,000 to 188,000) signals that salary competitiveness will be important.",
+      "confidence": "Medium",
+      "postings_count": 19,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5996272974?se=Dr7eFSz38RGSCe0hnxOY1A&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+        "https://www.adzuna.com/land/ad/5996272946?se=Dr7eFSz38RGSCe0hnxOY1A&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+        "https://www.adzuna.com/land/ad/5975947797?se=Dr7eFSz38RGSCe0hnxOY1A&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+        "https://www.adzuna.com/land/ad/5994422570?se=Dr7eFSz38RGSCe0hnxOY1A&v=63B44792F286656440A774E891C2791392ECF23C",
+        "https://www.adzuna.com/details/5969760563"
+      ]
+    },
+    {
+      "finding": "Python is requested in 9 of the 36 postings that name any skill (25%).",
+      "so_what": "Python appears in 9 of the 36 skill‑named postings (25%), so highlighting Python expertise could align with employer expectations.",
+      "confidence": "Low",
+      "postings_count": 9,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5989978241?se=Dr7eFSz38RGSCe0hnxOY1A&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+        "https://www.adzuna.com/land/ad/5989975507?se=Dr7eFSz38RGSCe0hnxOY1A&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+        "https://www.adzuna.com/land/ad/5993735106?se=Dr7eFSz38RGSCe0hnxOY1A&v=C32B515D653F5867B22031DD6F359542E21D593B",
+        "https://www.adzuna.com/land/ad/5963697715?se=Dr7eFSz38RGSCe0hnxOY1A&v=3CEE7D215AF35BAFF565650B88900B280D97993A",
+        "https://www.adzuna.com/land/ad/5960432083?se=Dr7eFSz38RGSCe0hnxOY1A&v=61ED46EB2FA97DA7BA722A107570D82D123FBF03"
+      ]
+    },
+    {
+      "finding": "C++ is requested in 8 of the 36 postings that name any skill (22%).",
+      "so_what": "C++ is requested in 8 of the 36 skill‑named postings (22%), indicating it is a valued but not dominant skill.",
+      "confidence": "Low",
+      "postings_count": 8,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5994422570?se=Dr7eFSz38RGSCe0hnxOY1A&v=63B44792F286656440A774E891C2791392ECF23C",
+        "https://www.adzuna.com/land/ad/5989978241?se=Dr7eFSz38RGSCe0hnxOY1A&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+        "https://www.adzuna.com/land/ad/5989975507?se=Dr7eFSz38RGSCe0hnxOY1A&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+        "https://www.adzuna.com/land/ad/5993735106?se=Dr7eFSz38RGSCe0hnxOY1A&v=C32B515D653F5867B22031DD6F359542E21D593B",
+        "https://www.adzuna.com/land/ad/5988076392?se=Dr7eFSz38RGSCe0hnxOY1A&v=A47EFB34E7079FFAE32AF0BA36331256885018D6"
+      ]
+    },
+    {
+      "finding": "Java is requested in 8 of the 36 postings that name any skill (22%).",
+      "so_what": "Java also appears in 8 of the 36 skill‑named postings (22%), suggesting comparable importance to C++.",
+      "confidence": "Low",
+      "postings_count": 8,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5996234281?se=Dr7eFSz38RGSCe0hnxOY1A&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F",
+        "https://www.adzuna.com/land/ad/5991300544?se=Dr7eFSz38RGSCe0hnxOY1A&v=01EA821FD4F5CDBABC425E8D96E3AE8419576541",
+        "https://www.adzuna.com/land/ad/5998545109?se=Dr7eFSz38RGSCe0hnxOY1A&v=9F93169D2C364D520E2ED1E51BEB7B9E462D46C0",
+        "https://www.adzuna.com/land/ad/5989972318?se=Dr7eFSz38RGSCe0hnxOY1A&v=0EE534083602471584BA0E3749A6D2D221F8DBAE",
+        "https://www.adzuna.com/details/5981247370"
+      ]
+    },
+    {
+      "finding": "Linux is requested in 6 of the 36 postings that name any skill (17%).",
+      "so_what": "Linux is mentioned in 6 of the 36 skill‑named postings (17%), so Linux familiarity remains relevant.",
+      "confidence": "Low",
+      "postings_count": 6,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/5994422570?se=Dr7eFSz38RGSCe0hnxOY1A&v=63B44792F286656440A774E891C2791392ECF23C",
+        "https://www.adzuna.com/land/ad/5989978241?se=Dr7eFSz38RGSCe0hnxOY1A&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+        "https://www.adzuna.com/land/ad/5993735106?se=Dr7eFSz38RGSCe0hnxOY1A&v=C32B515D653F5867B22031DD6F359542E21D593B",
+        "https://www.adzuna.com/land/ad/5963697715?se=Dr7eFSz38RGSCe0hnxOY1A&v=3CEE7D215AF35BAFF565650B88900B280D97993A",
+        "https://www.adzuna.com/land/ad/5960432083?se=Dr7eFSz38RGSCe0hnxOY1A&v=61ED46EB2FA97DA7BA722A107570D82D123FBF03"
+      ]
+    },
+    {
+      "finding": "Oracle Cloud Infrastructure is requested in 5 of the 36 postings that name any skill (14%).",
+      "so_what": "Oracle Cloud Infrastructure is listed in 5 of the 36 skill‑named postings (14%), indicating niche demand for cloud expertise.",
+      "confidence": "Low",
+      "postings_count": 5,
+      "evidence": [
+        "https://www.adzuna.com/land/ad/6000390924?se=Dr7eFSz38RGSCe0hnxOY1A&v=610BFEC149054D3406B2FDDEB7682F532A717059",
+        "https://www.adzuna.com/land/ad/5998727977?se=eu7AGSz38RGtX7yeciEipw&v=D67CC8ED93A8DCA9F58AC234A2D9646715F638A7",
+        "https://www.adzuna.com/details/5977334779",
+        "https://www.adzuna.com/details/5981040699",
+        "https://www.adzuna.com/details/5958327907"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": "USD 135,000 to 188,000 a year (median 169,000; Medium confidence, 19 postings)",
+    "top_skills": [
+      "Python",
+      "C++",
+      "Java",
+      "Linux",
+      "Oracle Cloud Infrastructure"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Competitive because there are 544 open matches, 64 different employers across 120 postings, and 21% of postings are older than 30 days.",
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Which specific engineering profession are you looking for? e.g., Mechanical Engineer, Software Engineer, Civil Engineer, Electrical Engineer.",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Which specific city or metro area in Texas are you targeting? e.g., Austin, Dallas, Houston, San Antonio.",
+        "answer": "Austin"
+      }
+    ],
+    "searches_run": [
+      "\"Software Engineer\" in Austin (us), last 45 days, page 1: 544 matches, 49 new postings kept",
+      "\"Software Developer\" in Austin (us), last 45 days, page 1: 81 matches, 45 new postings kept",
+      "\"Backend Engineer\" in Austin (us), last 45 days, page 1: 26 matches, 26 new postings kept"
+    ],
+    "broadening_retries": 0,
+    "postings_fetched": 120,
+    "postings_analysed": 120,
+    "assumptions": [
+      "The jobs API returns only the first 500 characters of each ad. 36 of 120 postings named a skill in that text, so skill shares are computed over those and undercount the full ads.",
+      "Estimated salaries supplied by the jobs API were excluded; only pay stated in the ad counts."
+    ],
+    "errors": []
+  }
+}
