@@ -209,7 +209,7 @@ After the LLM writes the summary, the code extracts every number from its text a
 - **Employer names are not merged** ("Oracle" and "Oracle Corporation" count separately).
 - **The market count is the largest single search's total**, not a deduplicated total across titles.
 - **The broadening loop and API-failure paths were tested with simulated API responses, not live ones**, because the free Adzuna plan allows very few calls.
-- **Very few postings can still read as Favourable.** The outlook rule treats low demand as easy hiring, but for a niche role it may mean scarce talent. The Low confidence tags and run notes are the caveat.
+- **Very few postings can still read as Favourable.** The outlook rule treats low demand as easy hiring, but for a niche role it may mean scarce talent. Below 10 postings the code appends a fixed caveat to the outlook reason saying so.
 - A paused run lives in memory, so it is lost if the process stops.
 - Free-tier LLM rate limits make large runs slow. API responses are cached in `.cache/` for 24 hours to save calls.
 

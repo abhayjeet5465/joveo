@@ -308,6 +308,8 @@ def write_brief(state: ScoutState) -> dict:
     else:
         summary = draft.summary if draft else " ".join(f["finding"] for f in facts[:3])
         reason = draft.outlook_reason if draft else s["outlook_signals"] + "."
+        if s["n_relevant"] < stats.MEDIUM_N:  # the caveat is added by code so it cannot be left out
+            reason += f" This rests on only {s['n_relevant']} postings, so it is directional: few ads can mean low demand or a scarce, niche profile."
 
     brief = MarketBrief(
         role=req.role, location=req.location, summary=summary,
