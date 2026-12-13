@@ -44,7 +44,7 @@ CSS = """
 h3 {font-size: 1.05rem !important; margin-top: 1.6rem !important;}
 </style>
 """
-OUTLOOK_COLOUR = {"Favourable": "#1f6b45", "Competitive": "#9a5b00", "Hard to fill": "#a3271f"}
+OUTLOOK_COLOUR = {"Favourable": "#1f6b45", "Competitive": "#9a5b00", "Hard to fill": "#a3271f", "Not enough evidence": "#6b6f78"}
 CONFIDENCE_COLOUR = {"High": "#1f6b45", "Medium": "#9a5b00", "Low": "#6b6f78"}
 
 
@@ -108,6 +108,18 @@ def link(url: str, label) -> str:
     return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{label}</a>' if url.startswith("http") else ""
 
 
+def show_notes(b: dict):
+    notes = b["run_notes"]
+    with st.expander("Run notes: questions, searches and assumptions"):
+        lines = [f"Asked: {qa['question']} Answered: {qa['answer']}" for qa in notes["questions_and_answers"]] \
+            or ["No clarifying questions were needed."]
+        lines += notes["searches_run"] + notes["assumptions"] + [f"Problem: {e}" for e in notes["errors"]]
+        st.markdown("".join(f'<div class="note">{escape(x)}</div>' for x in lines), unsafe_allow_html=True)
+    with st.expander("How the agent routed this run"):
+        st.markdown("".join(f'<div class="trace"><b>{n}</b>{escape(t)}</div>' for n, t in st.session_state.trace),
+                    unsafe_allow_html=True)
+
+
 def show_brief(result: dict):
     b, s = result["brief"], result["stats"]
     sal = s["salary"]
@@ -115,6 +127,13 @@ def show_brief(result: dict):
                 f'{escape(b["role"])}, {escape(b["location"])}</h2>'
                 f'<div class="outlook" style="--c:{OUTLOOK_COLOUR[b["hiring_outlook"]]}"><div class="eyebrow">Hiring outlook</div>'
                 f'<b>{b["hiring_outlook"]}</b><p>{escape(b["outlook_reason"])}</p></div>', unsafe_allow_html=True)
+
+    if b["run_notes"]["errors"]:
+        st.warning("Some steps failed during this run:\n\n" + "\n".join(f"- {e}" for e in dict.fromkeys(b["run_notes"]["errors"])))
+    if not s["n_relevant"]:
+        st.write(b["summary"])
+        show_notes(b)
+        return
 
     kpis = [(s["n_relevant"], "postings analysed"), (f'{s["market_count"]:,}', "open matches reported"),
             (f'{sal["currency"]} {stats.money(sal["median"])}' if sal else "n/a", "median advertised pay, yearly"),
@@ -145,15 +164,7 @@ def show_brief(result: dict):
         ("Job title", rec["job_title"]), ("Salary band", rec["salary_band"]),
         ("Lead the ad with", ", ".join(rec["top_skills"]) or "Not enough skill data")]), unsafe_allow_html=True)
 
-    notes = b["run_notes"]
-    with st.expander("Run notes: questions, searches and assumptions"):
-        lines = [f"Asked: {qa['question']} Answered: {qa['answer']}" for qa in notes["questions_and_answers"]] \
-            or ["No clarifying questions were needed."]
-        lines += notes["searches_run"] + notes["assumptions"] + [f"Problem: {e}" for e in notes["errors"]]
-        st.markdown("".join(f'<div class="note">{escape(x)}</div>' for x in lines), unsafe_allow_html=True)
-    with st.expander("How the agent routed this run"):
-        st.markdown("".join(f'<div class="trace"><b>{n}</b>{escape(t)}</div>' for n, t in st.session_state.trace),
-                    unsafe_allow_html=True)
+    show_notes(b)
 
     left, right, _ = st.columns([1, 1, 2])
     left.download_button("Download JSON", json.dumps(b, indent=2, ensure_ascii=False), "brief.json", "application/json")

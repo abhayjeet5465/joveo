@@ -48,7 +48,8 @@ def test_compute():
 
 def test_empty():
     s = stats.compute({}, [], 0, "us", now=NOW)
-    assert s["n_relevant"] == 0 and s["salary"] is None and s["outlook"] == "Favourable"
+    assert s["n_relevant"] == 0 and s["salary"] is None
+    assert s["outlook"] == "Not enough evidence" and s["facts"] == []
 
 
 def test_number_guard():

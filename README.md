@@ -168,7 +168,7 @@ The count is the postings behind that one insight: for pay, postings with a *dis
 
 ### Hiring outlook
 
-A point score over three signals the data can support: total open matches (300+ is 1 point, 2,000+ is 2), many different employers (at least 70% of postings from distinct employers), and ads staying open (30%+ older than 30 days). 0 points is Favourable, 1-2 Competitive, 3+ Hard to fill. The rule lives in code; the LLM only writes the one-line reason.
+A point score over three signals the data can support: total open matches (300+ is 1 point, 2,000+ is 2), many different employers (at least 70% of postings from distinct employers), and ads staying open (30%+ older than 30 days). 0 points is Favourable, 1-2 Competitive, 3+ Hard to fill. If no postings were analysed, the brief says "Not enough evidence" instead of picking one of the three, because any verdict would be invented. The rule lives in code; the LLM only writes the one-line reason.
 
 ### Number guard
 
@@ -208,7 +208,8 @@ After the LLM writes the summary, the code extracts every number from its text a
 - **Few ads disclose pay** (about 15% in the samples), and the hourly/monthly/annual detection is a magnitude guess.
 - **Employer names are not merged** ("Oracle" and "Oracle Corporation" count separately).
 - **The market count is the largest single search's total**, not a deduplicated total across titles.
-- **The broadening loop and API-failure paths are covered by code review, not by a live run**, because the free Adzuna plan allows very few calls.
+- **The broadening loop and API-failure paths were tested with simulated API responses, not live ones**, because the free Adzuna plan allows very few calls.
+- **Very few postings can still read as Favourable.** The outlook rule treats low demand as easy hiring, but for a niche role it may mean scarce talent. The Low confidence tags and run notes are the caveat.
 - A paused run lives in memory, so it is lost if the process stops.
 - Free-tier LLM rate limits make large runs slow. API responses are cached in `.cache/` for 24 hours to save calls.
 

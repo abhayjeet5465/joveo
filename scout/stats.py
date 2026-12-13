@@ -134,9 +134,12 @@ def compute(postings: dict, extractions: list, market_count: int, country: str, 
     points = (2 if market_count >= 2000 else 1 if market_count >= 300 else 0) \
         + (1 if n >= 20 and spread >= 0.7 else 0) \
         + (1 if stale >= 0.3 else 0)
-    outlook = "Hard to fill" if points >= 3 else "Competitive" if points >= 1 else "Favourable"
+    outlook = "Not enough evidence" if n == 0 else "Hard to fill" if points >= 3 else "Competitive" if points >= 1 else "Favourable"
     signals = (f"{market_count} open matches in the market; {len(employers)} different employers across {n} postings; "
                f"{stale:.0%} of postings older than {STALE_DAYS} days")
+
+    if n == 0:
+        facts = []  # nothing was observed, so there is nothing to claim
 
     return {
         "n_relevant": n, "n_fetched": len(postings), "market_count": market_count,

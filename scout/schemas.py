@@ -4,7 +4,8 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 Confidence = Literal["High", "Medium", "Low"]
-Outlook = Literal["Favourable", "Competitive", "Hard to fill"]
+# The fourth value is used only when zero postings were found: no evidence, so no verdict.
+Outlook = Literal["Favourable", "Competitive", "Hard to fill", "Not enough evidence"]
 # Countries the Adzuna API covers.
 Country = Literal["in", "us", "gb", "ca", "au", "de", "fr", "nl", "sg", "za", "br", "it", "es", "pl", "nz", "at", "be", "ch", "mx"]
 

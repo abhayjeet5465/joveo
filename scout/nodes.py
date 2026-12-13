@@ -46,7 +46,7 @@ def intake(state: ScoutState) -> dict:
 CLARITY_PROMPT = """You screen hiring requests before a job-market search.
 
 A request is CLEAR when both are true:
-- The role names one profession. "Data Analyst" and "Registered Nurse" are clear. "Engineer", "Manager" and "Developer or Designer" are not: they span unrelated professions.
+- The role names one profession. "Data Analyst", "Registered Nurse", "Software Developer" and "Civil Engineer" are clear. "Engineer", "Manager" and "Analyst" alone are not: they span unrelated professions. A profession that merely has specialisms (frontend or backend, ICU or paediatric) is still clear: never ask which specialism.
 - The location is one labour market: a city or metro area, or a whole country. A large state or region with several very different cities ("Texas", "South India") is not clear. A missing location is not clear.
 
 Seniority, work mode and currency are optional. Never ask about them; record them only if the user stated them.
@@ -299,8 +299,12 @@ def write_brief(state: ScoutState) -> dict:
     so_what = {i.key: i.so_what for i in draft.implications} if draft else {}
     sal = s["salary"]
     if s["n_relevant"] == 0:
-        summary = f"No relevant postings were found for {req.role} in {req.location}, even after broadening the search."
-        reason = "No postings were found, so this outlook is not supported by evidence. Treat it as unknown."
+        if state.get("errors"):
+            summary = (f"This run could not measure the market for {req.role} in {req.location}: some steps failed, "
+                       "so finding no postings says nothing about demand. See the problems in the run notes.")
+        else:
+            summary = f"No relevant postings were found for {req.role} in {req.location}, even after broadening the search."
+        reason = "No postings were analysed, so no outlook is given."
     else:
         summary = draft.summary if draft else " ".join(f["finding"] for f in facts[:3])
         reason = draft.outlook_reason if draft else s["outlook_signals"] + "."
