@@ -1,5 +1,6 @@
 """Web UI. Run: streamlit run app.py"""
 import json
+import os
 import uuid
 from html import escape
 
@@ -175,6 +176,15 @@ def show_brief(result: dict):
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown('<div class="masthead"><div class="eyebrow">Evidence-backed hiring research</div>'
             '<h1>Talent Market Scout</h1></div>', unsafe_allow_html=True)
+try:  # when deployed, the keys come from Streamlit's Secrets box instead of .env
+    os.environ.update({k: v for k, v in st.secrets.items() if isinstance(v, str)})
+except FileNotFoundError:
+    pass
+missing = [k for k in ("GROQ_API_KEY", "GROQ_MODEL", "ADZUNA_APP_ID", "ADZUNA_APP_KEY") if not os.getenv(k)]
+if missing:
+    st.error(f"Missing settings: {', '.join(missing)}. Add them to .env, or to Secrets if the app is deployed.")
+    st.stop()
+
 ss = st.session_state
 for key, default in [("thread", ""), ("trace", []), ("pause", None), ("result", None)]:
     ss.setdefault(key, default)
