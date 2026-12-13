@@ -2,6 +2,8 @@
 
 A human-in-the-loop LangGraph agent that turns a hiring request ("Data Analyst, Bangalore") into an evidence-backed market brief: how many jobs are open, what they pay, which skills employers want, and how hard the role is to fill.
 
+**Live app:** https://talent-market-scout1.streamlit.app
+
 ## Setup
 
 Needs Python 3.10 or newer.
@@ -65,7 +67,7 @@ What that buys:
 | Retry on malformed LLM output, then a fallback model (`GROQ_FALLBACK_MODEL`), then a non-LLM fallback in every LLM node | Built |
 | Web UI that handles both pauses and shows each graph step live (`app.py`, Streamlit) | Built |
 | Second pause: approve or edit the search plan before fetching (`approve_plan` node) | Built; on by default in the UI, `--review-plan` in the terminal |
-| Deployed link | See "Deploy" below |
+| Deployed link | Live at https://talent-market-scout1.streamlit.app |
 | `Store` for user preferences | Not built |
 
 ## Architecture
