@@ -9,6 +9,7 @@ from .schemas import HiringRequest, SearchPlan
 
 class ScoutState(TypedDict, total=False):
     raw_request: str                            # what the user typed
+    review_plan: bool                           # pause for the user to approve the search plan?
     request: HiringRequest                      # current best reading of it
     pending_questions: list[str]                # questions waiting for the user
     qa: Annotated[list[dict], add]              # every question asked and answer given

@@ -20,13 +20,16 @@ MAX_CALLS_PER_ROUND = 4    # jobs API calls the model may make per search round
 BATCH_SIZE = 15            # postings per LLM analysis call
 
 
-def llm():
-    return ChatGroq(model=os.environ["GROQ_MODEL"], temperature=0, max_retries=6, reasoning_effort="low")
+def llm(build):
+    """Apply `build` (bind tools or a schema) to the main model, with the fallback model behind it if one is set."""
+    names = [os.environ["GROQ_MODEL"]] + [m for m in [os.getenv("GROQ_FALLBACK_MODEL")] if m]
+    chains = [build(ChatGroq(model=m, temperature=0, max_retries=6, reasoning_effort="low")) for m in names]
+    return chains[0].with_fallbacks(chains[1:]) if len(chains) > 1 else chains[0]
 
 
 def structured(schema, system: str, user: str):
     """Ask the LLM for a Pydantic object. One retry on malformed output, then the caller's fallback applies."""
-    model = llm().with_structured_output(schema, method="json_schema")
+    model = llm(lambda m: m.with_structured_output(schema, method="json_schema"))
     messages = [SystemMessage(system), HumanMessage(user)]
     try:
         return model.invoke(messages)
@@ -79,7 +82,7 @@ def check_clarity(state: ScoutState) -> dict:
 def clarify(state: ScoutState) -> dict:
     # The graph stops here. On resume this node runs again from the top and interrupt() returns the answer,
     # so nothing may come before this line that should not run twice.
-    answer = interrupt({"questions": state["pending_questions"]})
+    answer = interrupt({"type": "questions", "questions": state["pending_questions"]})
     questions = state["pending_questions"]
     if isinstance(answer, str):
         pairs = [{"question": " / ".join(questions), "answer": answer.strip() or "(no answer)"}]
@@ -118,7 +121,22 @@ def plan(state: ScoutState) -> dict:
     except Exception as e:
         p = SearchPlan(titles=[req.role], extra_titles=[], location=req.location, wider_location="", country="us")
         errors = [f"Planning failed ({type(e).__name__}); searched the role as typed, assuming the US."]
-    return {"plan": p, "errors": errors, "messages": [HumanMessage(f"Search plan: {plan_text(p)}")]}
+    return {"plan": p, "errors": errors}
+
+
+def approve_plan(state: ScoutState) -> dict:
+    """Optional second pause: the user approves the plan or sends back edited fields."""
+    p, notes = state["plan"], []
+    if state.get("review_plan"):
+        edit = interrupt({"type": "plan", "plan": p.model_dump()})
+        if isinstance(edit, dict) and edit:
+            try:
+                edited = SearchPlan(**{**p.model_dump(), **edit})  # re-validated: this is user input
+                if edited != p:
+                    p, notes = edited, [f"The user edited the search plan to: {plan_text(edited)}."]
+            except ValueError:
+                notes = ["The user's edit to the search plan was not valid, so the original plan was used."]
+    return {"plan": p, "assumptions": notes, "messages": [HumanMessage(f"Search plan: {plan_text(p)}")]}
 
 
 def calls_this_round(messages: list) -> int:
@@ -136,7 +154,7 @@ def search(state: ScoutState) -> dict:
     budget = MAX_CALLS_PER_ROUND - calls_this_round(messages)
     try:
         # A new round must start with a tool call; after that the model decides when it is done.
-        model = llm().bind_tools([search_jobs], tool_choice="any" if round_start else "auto")
+        model = llm(lambda m: m.bind_tools([search_jobs], tool_choice="any" if round_start else "auto"))
         reply = model.invoke([SystemMessage(SEARCH_PROMPT)] + messages)
         if len(reply.tool_calls) > budget:
             reply = AIMessage(content="", tool_calls=reply.tool_calls[:budget], id=reply.id)

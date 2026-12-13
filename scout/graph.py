@@ -41,6 +41,7 @@ def build_graph(checkpointer=None):
     g.add_node("check_clarity", nodes.check_clarity)
     g.add_node("clarify", nodes.clarify)
     g.add_node("plan", nodes.plan)
+    g.add_node("approve_plan", nodes.approve_plan)
     g.add_node("search", nodes.search)
     g.add_node("tools", ToolNode([search_jobs]))
     g.add_node("collect", nodes.collect)
@@ -54,7 +55,8 @@ def build_graph(checkpointer=None):
     g.add_edge("intake", "check_clarity")
     g.add_conditional_edges("check_clarity", route_clarity, ["clarify", "plan"])
     g.add_edge("clarify", "check_clarity")  # re-check: a vague answer earns one more question
-    g.add_edge("plan", "search")
+    g.add_edge("plan", "approve_plan")  # second, optional pause
+    g.add_edge("approve_plan", "search")
     g.add_conditional_edges("search", route_search, ["tools", "collect"])
     g.add_edge("tools", "search")
     g.add_conditional_edges("collect", route_postings, ["broaden", "analyse_batch", "aggregate"])

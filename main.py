@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description="Talent Market Scout Agent")
     parser.add_argument("request", nargs="?", help='hiring request, e.g. "Data Analyst, Bangalore"')
     parser.add_argument("--save", help="folder to write brief.json, brief.md and questions.md into")
+    parser.add_argument("--review-plan", action="store_true", help="pause to approve or edit the search plan")
     parser.add_argument("--graph", action="store_true", help="print the graph as a Mermaid diagram and exit")
     args = parser.parse_args()
 
@@ -29,12 +30,19 @@ def main():
 
     # One thread id per run: the checkpointer stores the paused state under it.
     config = {"configurable": {"thread_id": str(uuid.uuid4())}, "recursion_limit": 60}
-    result = graph.invoke({"raw_request": args.request}, config)
+    result = graph.invoke({"raw_request": args.request, "review_plan": args.review_plan}, config)
     while result.get("__interrupt__"):
-        questions = result["__interrupt__"][0].value["questions"]
-        print("\nThe agent needs a few details:")
-        answers = [input(f"  {q}\n  > ") for q in questions]
-        result = graph.invoke(Command(resume=answers), config)
+        pause = result["__interrupt__"][0].value
+        if pause["type"] == "plan":
+            p = pause["plan"]
+            print(f"\nSearch plan: titles {p['titles']} in {p['location']} ({p['country']}), last {p['max_days_old']} days.")
+            typed = input("  Press Enter to approve, or type up to 3 titles separated by commas\n  > ")
+            titles = [t.strip() for t in typed.split(",") if t.strip()][:3]
+            answer = {"titles": titles} if titles else {}
+        else:
+            print("\nThe agent needs a few details:")
+            answer = [input(f"  {q}\n  > ") for q in pause["questions"]]
+        result = graph.invoke(Command(resume=answer), config)
 
     print("\n" + result["markdown"])
     if args.save:
