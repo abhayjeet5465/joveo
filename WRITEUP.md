@@ -4,7 +4,7 @@ Repository: https://github.com/abhayjeet5465/joveo · Live app: https://talent-m
 
 ## Architecture
 
-The agent is one LangGraph `StateGraph` with twelve nodes. The design rule behind it is **the LLM reads, Python counts**. The model does the language work: judging whether a request is clear, planning the search, choosing the jobs API calls, and reading each posting for skills. Every number in the brief (counts, median, quartiles, shares, confidence tags, the outlook) is computed in plain Python in `scout/stats.py`, and each insight carries links to the postings behind it. The model then writes the wording around those facts, and a number guard rejects any figure in its text that is not in the computed facts.
+The agent is one LangGraph `StateGraph` with thirteen nodes. The design rule behind it is **the LLM reads, Python counts**. The model does the language work: judging whether a request is clear, planning the search, choosing the jobs API calls, and reading each posting for skills. Every number in the brief (counts, median, quartiles, shares, confidence tags, the outlook) is computed in plain Python in `scout/stats.py`, and each insight carries links to the postings behind it. The model then writes the wording around those facts, and a number guard rejects any figure in its text that is not in the computed facts.
 
 I chose this split because the brief is only useful to a client if its numbers can be checked, and an LLM asked to "summarise 100 postings" will produce plausible numbers that cannot.
 
